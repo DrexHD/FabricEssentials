@@ -30,7 +30,7 @@ public abstract class ServerGamePacketListenerImplMixin {
         method = "performUnsignedChatCommand",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/commands/Commands;performCommand(Lcom/mojang/brigadier/ParseResults;Ljava/lang/String;)V"
+            target = "Lnet/minecraft/commands/Commands;performCommand(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/commands/ParseBox$Result;Ljava/lang/String;)V"
         )
     )
     public void onUnsignedCommand(String command, CallbackInfo ci) {
@@ -41,7 +41,7 @@ public abstract class ServerGamePacketListenerImplMixin {
         method = "performSignedChatCommand",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/commands/Commands;performCommand(Lcom/mojang/brigadier/ParseResults;Ljava/lang/String;)V"
+            target = "Lnet/minecraft/commands/Commands;performCommand(Lnet/minecraft/commands/CommandSourceStack;Lnet/minecraft/commands/ParseBox$Result;Ljava/lang/String;)V"
         )
     )
     public void onSignedCommand(ServerboundChatCommandSignedPacket packet, LastSeenMessages lastSeenMessages, CallbackInfo ci) {

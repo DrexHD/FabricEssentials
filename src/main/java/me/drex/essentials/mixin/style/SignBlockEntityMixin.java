@@ -41,7 +41,7 @@ public abstract class SignBlockEntityMixin {
     private static MutableComponent signFormatting(String input, Operation<MutableComponent> original) {
         Player player = EDITING_PLAYER.get();
         if (player instanceof ServerPlayer serverPlayer) {
-            MutableComponent formatted = (MutableComponent) StyledInputUtil.parse(input, serverPlayer.createCommandSourceStack(), "style.sign.");
+            MutableComponent formatted = (MutableComponent) StyledInputUtil.parse(input, serverPlayer.createCommandSourceStack(), "style/sign/");
             // This check is required to keep signs editable, which rely on literal text
             if (!formatted.getString().equals(input)) {
                 return formatted;

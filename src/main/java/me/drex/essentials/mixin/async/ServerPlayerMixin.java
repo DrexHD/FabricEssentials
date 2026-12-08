@@ -1,14 +1,15 @@
 package me.drex.essentials.mixin.async;
 
 import com.mojang.authlib.GameProfile;
+import me.drex.essentials.EssentialsMod;
 import me.drex.essentials.config.teleportation.WaitingPeriodConfig;
 import me.drex.essentials.util.AsyncTeleportPlayer;
-import me.drex.essentials.util.PermissionUtil;
 import me.drex.essentials.util.TeleportCancelException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.permissions.PermissionLevel;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.NotNull;
@@ -101,11 +102,11 @@ public abstract class ServerPlayerMixin extends Player implements AsyncTeleportP
                 if (waitingPeriodConfig != null) {
                     WaitingPeriodConfig.CancellationConfig cancellation = waitingPeriodConfig.cancellation;
                     double distance = waitingPeriodSource.getPosition().distanceTo(this.position());
-                    if (cancellation.maxMoveDistance >= 0 && distance > cancellation.maxMoveDistance && !PermissionUtil.check(player, "teleport.cancel.bypass.move")) {
+                    if (cancellation.maxMoveDistance >= 0 && distance > cancellation.maxMoveDistance && !player.checkPermission(EssentialsMod.id("teleport/cancel/bypass/move"), PermissionLevel.GAMEMASTERS)) {
                         cancelDelayedTeleport(new TeleportCancelException(MOVE.component(player)));
                         return;
                     }
-                    if (cancellation.damage && this.getLastDamageSource() != null && !PermissionUtil.check(player, "teleport.cancel.bypass.damage")) {
+                    if (cancellation.damage && this.getLastDamageSource() != null && !player.checkPermission(EssentialsMod.id("teleport/cancel/bypass/damage"), PermissionLevel.GAMEMASTERS)) {
                         cancelDelayedTeleport(new TeleportCancelException(DAMAGE.component(player)));
                         return;
                     }

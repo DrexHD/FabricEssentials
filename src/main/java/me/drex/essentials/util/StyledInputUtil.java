@@ -4,8 +4,10 @@ import eu.pb4.placeholders.api.node.TextNode;
 import eu.pb4.placeholders.api.parsers.NodeParser;
 import eu.pb4.placeholders.api.parsers.tag.TagRegistry;
 import eu.pb4.placeholders.api.parsers.tag.TextTag;
+import me.drex.essentials.EssentialsMod;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.permissions.PermissionLevel;
 
 import java.util.function.Predicate;
 
@@ -19,12 +21,8 @@ public class StyledInputUtil {
         return parseNode(input, source, basePermission, safe).toComponent();
     }
 
-    public static Component parse(String input, Predicate<TextTag> predicate, boolean safe) {
-        return parseNode(input, predicate, safe).toComponent();
-    }
-
     public static TextNode parseNode(String input, CommandSourceStack source, String basePermission, boolean safe) {
-        return parseNode(input, textTag -> PermissionUtil.check(source, basePermission + textTag.name()), safe);
+        return parseNode(input, textTag -> source.checkPermission(EssentialsMod.id(basePermission + textTag.name()), PermissionLevel.GAMEMASTERS), safe);
     }
 
     public static TextNode parseNode(String input, Predicate<TextTag> predicate, boolean safe) {

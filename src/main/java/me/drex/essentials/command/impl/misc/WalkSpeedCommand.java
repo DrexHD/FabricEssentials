@@ -14,10 +14,8 @@ import me.drex.essentials.command.CommandProperties;
 
 import java.util.Map;
 
-import static com.mojang.brigadier.arguments.FloatArgumentType.floatArg;
-import static com.mojang.brigadier.arguments.FloatArgumentType.getFloat;
 import static me.drex.essentials.util.LocalizedMessage.localized;
-import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.Commands.argument;import static net.minecraft.commands.arguments.FloatArgument.floatArg;import static net.minecraft.commands.arguments.FloatArgument.getFloat;
 
 public class WalkSpeedCommand extends Command {
 

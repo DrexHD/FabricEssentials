@@ -8,7 +8,8 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import me.drex.essentials.command.impl.misc.admin.importer.EssentialCommandsImporter;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import org.apache.commons.lang3.time.StopWatch;
 import me.drex.essentials.command.Command;
@@ -22,8 +23,8 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Optional;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.string;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.string;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -80,7 +81,7 @@ public class EssentialsCommand extends Command {
         return SUCCESS;
     }
 
-    public static final SuggestionProvider<CommandSourceStack> IMPORTER_PROVIDER = (ctx, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(DATA_IMPORTERS).map(DataImporter::getImporterId), builder);
+    public static final SuggestionProvider<CommandSourceStack> IMPORTER_PROVIDER = SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(Arrays.stream(DATA_IMPORTERS).map(DataImporter::getImporterId), builder));
 
 
 }

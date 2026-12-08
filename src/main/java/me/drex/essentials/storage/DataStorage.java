@@ -9,8 +9,10 @@ import eu.pb4.playerdata.api.storage.JsonDataStorage;
 import eu.pb4.playerdata.impl.BaseGson;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.suggestions.SuggestionContext;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.ApiStatus;
 import org.jetbrains.annotations.NotNull;
@@ -87,8 +89,12 @@ public class DataStorage {
     }
 
     @NotNull
-    public static PlayerData getPlayerData(CommandContext<CommandSourceStack> ctx) throws CommandSyntaxException {
-        return getOfflinePlayerData(ctx.getSource().getServer(), ctx.getSource().getPlayerOrException().getUUID());
+    public static PlayerData getPlayerData(CommandContext<? extends SuggestionContext> ctx) throws CommandSyntaxException {
+        Entity entity = ctx.getSource().entity();
+        if (entity == null) {
+            return new PlayerData();
+        }
+        return getOfflinePlayerData(ctx.getSource().server(), entity.getUUID());
     }
 
     @NotNull

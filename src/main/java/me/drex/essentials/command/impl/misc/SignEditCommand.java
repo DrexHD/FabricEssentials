@@ -12,19 +12,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.SignBlockEntity;
-import net.minecraft.world.level.block.entity.SignTextSlot;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.HitResult;
 
 import java.util.HashMap;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.greedyString;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
 
 public class SignEditCommand extends Command {
 
@@ -55,7 +54,7 @@ public class SignEditCommand extends Command {
                 BlockEntity blockEntity = src.getLevel().getBlockEntity(blockHitResult.getBlockPos());
                 if (blockEntity instanceof SignBlockEntity signBlockEntity) {
                     Component component;
-                    Component parsed = StyledInputUtil.parse(text, src, "style.sign.");
+                    Component parsed = StyledInputUtil.parse(text, src, "style/sign/");
                     if (parsed.getString().equals(text)) {
                         component = Component.literal(text);
                     } else {

@@ -22,13 +22,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 
-import static com.mojang.brigadier.arguments.IntegerArgumentType.getInteger;
-import static com.mojang.brigadier.arguments.IntegerArgumentType.integer;
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.greedyString;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
+import static net.minecraft.commands.arguments.IntegerArgument.getInteger;
+import static net.minecraft.commands.arguments.IntegerArgument.integer;
 
 public class ItemEditCommand extends Command {
 
@@ -69,7 +69,7 @@ public class ItemEditCommand extends Command {
         }
         ItemEditConfig.NameConfig nameConfig = config().itemEdit.name;
         MutableComponent component;
-        Component parsed = StyledInputUtil.parse(name, src, "style.item.name.");
+        Component parsed = StyledInputUtil.parse(name, src, "style/item/name/");
         if (parsed.getString().equals(name)) {
             component = Component.literal(name);
         } else {
@@ -105,7 +105,7 @@ public class ItemEditCommand extends Command {
         }
         ItemEditConfig.LoreConfig loreConfig = config().itemEdit.lore;
         MutableComponent component;
-        Component parsed = StyledInputUtil.parse(lore, src, "style.item.lore.");
+        Component parsed = StyledInputUtil.parse(lore, src, "style/item/lore/");
         if (parsed.getString().equals(lore)) {
             component = Component.literal(lore);
         } else {

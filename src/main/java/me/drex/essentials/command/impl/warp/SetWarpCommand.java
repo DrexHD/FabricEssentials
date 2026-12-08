@@ -1,11 +1,11 @@
 package me.drex.essentials.command.impl.warp;
 
-import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.arguments.StringArgument;
 import net.minecraft.server.level.ServerPlayer;
 import me.drex.essentials.command.Command;
 import me.drex.essentials.command.CommandProperties;
@@ -30,8 +30,8 @@ public class SetWarpCommand extends Command {
     @Override
     protected void registerArguments(LiteralArgumentBuilder<CommandSourceStack> literal, CommandBuildContext commandBuildContext) {
         literal.then(
-                argument("warp", StringArgumentType.word())
-                        .executes(ctx -> setWarp(ctx.getSource(), StringArgumentType.getString(ctx, "warp")))
+                argument("warp", StringArgument.word())
+                        .executes(ctx -> setWarp(ctx.getSource(), StringArgument.getString(ctx, "warp")))
         );
     }
 

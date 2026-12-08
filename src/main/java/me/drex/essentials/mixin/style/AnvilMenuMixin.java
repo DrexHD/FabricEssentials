@@ -27,7 +27,7 @@ public abstract class AnvilMenuMixin extends ItemCombinerMenu {
     )
     public MutableComponent itemNameFormatting(String input, Operation<MutableComponent> original) {
         if (this.player instanceof ServerPlayer serverPlayer) {
-            MutableComponent formatted = (MutableComponent) StyledInputUtil.parse(input, serverPlayer.createCommandSourceStack(), "style.anvil.");
+            MutableComponent formatted = (MutableComponent) StyledInputUtil.parse(input, serverPlayer.createCommandSourceStack(), "style/anvil/");
             // This check is required to stay compatible with datapacks, which rely on vanilla text formatting
             if (!formatted.getString().equals(input)) {
                 return formatted;

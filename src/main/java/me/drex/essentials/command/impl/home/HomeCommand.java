@@ -8,7 +8,8 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import eu.pb4.placeholders.api.ServerPlaceholderContext;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import me.drex.essentials.command.Command;
@@ -18,8 +19,8 @@ import me.drex.essentials.storage.DataStorage;
 import me.drex.essentials.storage.PlayerData;
 import me.drex.essentials.util.teleportation.Home;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.word;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.word;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.arguments.GameProfileArgument.gameProfile;
@@ -71,9 +72,9 @@ public class HomeCommand extends Command {
         }
     }
 
-    public static final SuggestionProvider<CommandSourceStack> HOMES_PROVIDER = (ctx, builder) -> {
+    public static final SuggestionProvider<CommandSourceStack> HOMES_PROVIDER = SuggestionProviders.serverOnly((server, ctx, builder) -> {
         PlayerData playerData = DataStorage.getPlayerData(ctx);
-        return SharedSuggestionProvider.suggest(playerData.homes.keySet(), builder);
-    };
+        return SuggestionContext.suggest(playerData.homes.keySet(), builder);
+    });
 
 }

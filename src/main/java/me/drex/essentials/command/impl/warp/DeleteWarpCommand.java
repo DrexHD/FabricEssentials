@@ -14,8 +14,8 @@ import me.drex.essentials.util.teleportation.Warp;
 
 import java.util.Map;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.string;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.string;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static me.drex.essentials.command.impl.warp.WarpCommand.UNKNOWN;

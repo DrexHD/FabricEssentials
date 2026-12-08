@@ -26,7 +26,7 @@ public abstract class ServerGamePacketListenerImplMixin {
         index = 0
     )
     public Function<String, Component> bookPageFormatting(Function<String, Component> original) {
-        return input -> StyledInputUtil.parse(input, player.createCommandSourceStack(), "style.book.");
+        return input -> StyledInputUtil.parse(input, player.createCommandSourceStack(), "style/book/");
     }
 
 }

@@ -1,10 +1,10 @@
 package me.drex.essentials.command.impl.menu;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.server.level.ServerPlayer;
@@ -26,11 +26,11 @@ public class EnchantmentCommand extends SimpleMenuCommand {
     protected void registerArguments(LiteralArgumentBuilder<CommandSourceStack> literal, CommandBuildContext commandBuildContext) {
         super.registerArguments(literal, commandBuildContext);
         literal.then(
-            Commands.argument("bookcases", IntegerArgumentType.integer(0, 15))
+            Commands.argument("bookcases", IntegerArgument.integer(0, 15))
                 .requires(require("bookcases"))
                 .executes(ctx -> {
                     ServerPlayer player = ctx.getSource().getPlayerOrException();
-                    player.openMenu(createMenu(player, IntegerArgumentType.getInteger(ctx, "bookcases")));
+                    player.openMenu(createMenu(player, IntegerArgument.getInteger(ctx, "bookcases")));
                     return SUCCESS;
                 })
         );

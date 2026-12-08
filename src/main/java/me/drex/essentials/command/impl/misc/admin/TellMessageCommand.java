@@ -15,8 +15,8 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.Collection;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.greedyString;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.arguments.EntityArgument.getPlayers;
 import static net.minecraft.commands.arguments.EntityArgument.players;
@@ -45,7 +45,7 @@ public class TellMessageCommand extends Command {
     }
 
     protected int tellMessage(CommandSourceStack src, Collection<ServerPlayer> players, String message) {
-        TextNode textNode = StyledInputUtil.parseNode(message, src, "style.tellmessage.", false);
+        TextNode textNode = StyledInputUtil.parseNode(message, src, "style/tellmessage/", false);
         for (ServerPlayer player : players) {
             Component component = PARSER.parseComponent(textNode, ServerPlaceholderContext.of(player).asParserContext());
             player.sendSystemMessage(component);

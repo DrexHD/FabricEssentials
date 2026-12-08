@@ -18,8 +18,8 @@ import me.drex.essentials.util.teleportation.Location;
 
 import java.util.Map;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.word;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.word;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 import static net.minecraft.commands.Commands.literal;
@@ -84,14 +84,14 @@ public class SetHomeCommand extends Command {
     }
 
     private int getHomesLimit(CommandSourceStack src) {
-        if (check(src, "limit.bypass")) {
+        if (check(src, "limit/bypass")) {
             return Integer.MAX_VALUE;
         } else {
             HomesConfig homesConfig = config().homes;
             int limit = homesConfig.defaultLimit;
             int added = 0;
             for (HomesLimit homesLimit : homesConfig.homesLimits) {
-                if (check(src, "limit." + homesLimit.permission)) {
+                if (check(src, "limit/" + homesLimit.permission)) {
                     if (homesLimit.stacks) {
                         added += homesLimit.limit;
                     } else {

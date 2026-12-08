@@ -6,7 +6,8 @@ import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.exceptions.SimpleCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.commands.suggestions.SuggestionContext;
+import net.minecraft.commands.suggestions.SuggestionProviders;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.*;
 import net.minecraft.server.players.NameAndId;
@@ -46,8 +47,7 @@ public class CommandUtil {
         }
     }
 
-    public static final SuggestionProvider<CommandSourceStack> PROFILES_PROVIDER = (ctx, builder) -> SharedSuggestionProvider.suggest(ctx.getSource().getOnlinePlayerNames(), builder);
-
+    public static final SuggestionProvider<CommandSourceStack> PROFILES_PROVIDER = SuggestionProviders.serverOnly((_, ctx, builder) -> SuggestionContext.suggest(ctx.getSource().onlinePlayerNames(), builder));
 
     public static CompletableFuture<ChunkAccess> asyncTeleport(CommandSourceStack src, ServerLevel level, ChunkPos pos, WaitingPeriodConfig config) throws CommandSyntaxException {
         ServerPlayer player = src.getPlayerOrException();

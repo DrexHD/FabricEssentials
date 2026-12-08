@@ -14,10 +14,10 @@ import net.minecraft.server.level.ServerPlayer;
 
 import java.util.HashMap;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.greedyString;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.greedyString;
 
 public class BroadcastCommand extends Command {
     private static final NodeParser PARSER = NodeParser.builder()
@@ -40,7 +40,7 @@ public class BroadcastCommand extends Command {
     }
 
     public int tellMessage(CommandSourceStack src, String message) {
-        TextNode textNode = StyledInputUtil.parseNode(message, src, "style.broadcast.", false);
+        TextNode textNode = StyledInputUtil.parseNode(message, src, "style/broadcast/", false);
         for (ServerPlayer player : src.getServer().getPlayerList().getPlayers()) {
             ServerPlaceholderContext context = ServerPlaceholderContext.of(player);
             Component component = PARSER.parseComponent(textNode, context.asParserContext());

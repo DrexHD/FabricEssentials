@@ -26,7 +26,6 @@ dependencies {
 
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
-    include implementation("me.lucko:fabric-permissions-api:${project.permission_api_version}")
     include implementation("eu.pb4:sgui:${project.sgui_version}")
     include implementation("eu.pb4:placeholder-api:${project.placeholder_api_version}")
     include implementation("eu.pb4:player-data-api:${project.player_data_api_version}")

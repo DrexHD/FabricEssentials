@@ -1,8 +1,6 @@
 package me.drex.essentials.command;
 
-import com.google.common.collect.Iterables;
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.tree.CommandNode;
 import me.drex.essentials.command.impl.menu.*;
 import me.drex.essentials.command.impl.misc.*;
@@ -10,7 +8,6 @@ import me.drex.essentials.command.impl.misc.admin.*;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.Commands;
 import net.minecraft.server.MinecraftServer;
 import me.drex.essentials.command.impl.home.DeleteHomeCommand;
 import me.drex.essentials.command.impl.home.HomeCommand;
@@ -30,6 +27,8 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Map;
+
+import static me.drex.essentials.command.Command.LOGGER;
 
 public class CommandManager {
 
@@ -85,7 +84,7 @@ public class CommandManager {
         new MessageToVanilla(),
     };
 
-    public CommandManager(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context, Commands.CommandSelection selection) {
+    public static void registerCommands(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext context) {
         for (Command command : COMMANDS) {
             command.register(dispatcher, context);
         }
@@ -94,17 +93,16 @@ public class CommandManager {
     public static void dumpCommands(CommandDispatcher<CommandSourceStack> dispatcher, MinecraftServer server) {
         if (!FabricLoader.getInstance().isDevelopmentEnvironment()) return;
         var source = server.createCommandSourceStack();
-
         StringBuilder builder = new StringBuilder();
         builder
-            .append("| Command | Alias | Permission | Default |\n")
+            .append("| Command | Alias | Default |\n")
             .append("|---|---|---|---|\n");
         for (Command command : COMMANDS) {
             // Command
             var properties = command.commandProperties;
             builder.append("| ");
-            ParseResults<CommandSourceStack> parseResults = dispatcher.parse(properties.literal(), source);
-            Map<CommandNode<CommandSourceStack>, String> map = dispatcher.getSmartUsage((Iterables.getLast(parseResults.getContext().getNodes())).getNode(), source);
+            CommandNode<CommandSourceStack> node = dispatcher.getRoot().getChild(properties.literal());
+            Map<CommandNode<CommandSourceStack>, String> map = node == null ? Map.of() : dispatcher.getSmartUsage(node, source);
             if (map.isEmpty()) {
                 builder.append("`/").append(properties.literal()).append('`');
             } else {
@@ -124,9 +122,6 @@ public class CommandManager {
                     .map(s -> "`/" + s + "`")
                     .toList()));
             builder.append(" | ");
-            // Permission
-            builder.append("`fabric-essentials.command.").append(properties.literal()).append('`');
-            builder.append(" | ");
             // Default
             if (properties.defaultRequiredLevel() <= 0) {
                 builder.append('✔');
@@ -136,7 +131,7 @@ public class CommandManager {
             builder.append(" |\n");
         }
         try {
-            Files.write(FabricLoader.getInstance().getGameDir().getParent().getParent().getParent().resolve("COMMANDS.md"), builder.toString().getBytes());
+            Files.write(FabricLoader.getInstance().getGameDir().getParent().resolve("COMMANDS.md"), builder.toString().getBytes());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

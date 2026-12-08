@@ -10,8 +10,7 @@ import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
-import net.minecraft.commands.SharedSuggestionProvider;
-import net.minecraft.network.chat.Component;
+import net.minecraft.commands.suggestions.SuggestionContext;import net.minecraft.commands.suggestions.SuggestionProviders;import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import me.drex.essentials.command.Command;
 import me.drex.essentials.command.CommandProperties;
@@ -21,8 +20,8 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Optional;
 
-import static com.mojang.brigadier.arguments.StringArgumentType.getString;
-import static com.mojang.brigadier.arguments.StringArgumentType.string;
+import static net.minecraft.commands.arguments.StringArgument.getString;
+import static net.minecraft.commands.arguments.StringArgument.string;
 import static me.drex.essentials.util.LocalizedMessage.localized;
 import static net.minecraft.commands.Commands.argument;
 
@@ -68,7 +67,7 @@ public class ModsCommand extends Command {
         }
     }
 
-    public static final SuggestionProvider<CommandSourceStack> MODS_PROVIDER = (ctx, builder) -> SharedSuggestionProvider.suggest(FabricLoader.getInstance().getAllMods().stream().map(modContainer -> modContainer.getMetadata().getId()), builder);
+    public static final SuggestionProvider<CommandSourceStack> MODS_PROVIDER = SuggestionProviders.serverOnly((server, ctx, builder) -> SuggestionContext.suggest(FabricLoader.getInstance().getAllMods().stream().map(modContainer -> modContainer.getMetadata().getId()), builder));
 
 
 }

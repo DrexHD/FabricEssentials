@@ -36,7 +36,7 @@ public class HatCommand extends Command {
         Inventory inventory = player.getInventory();
         ItemStack selected = inventory.getSelectedItem();
         Identifier identifier = BuiltInRegistries.ITEM.getKey(selected.getItem());
-        if (!check(ctx.getSource(), "item." + identifier.getPath())) {
+        if (!check(ctx.getSource(), "item/" + identifier.getPath())) {
             ctx.getSource().sendFailure(localized("fabric-essentials.commands.hat.no_permission", ctx.getSource()));
             return FAILURE;
         }

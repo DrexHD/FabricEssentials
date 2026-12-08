@@ -32,6 +32,9 @@ bin/
 
 run/
 
-# Generated sources
-versions/*/src/main/generated/**
+# java
 
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

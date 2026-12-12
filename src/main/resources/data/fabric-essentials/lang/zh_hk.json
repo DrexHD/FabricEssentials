@@ -121,7 +121,7 @@
   "fabric-essentials.commands.warp": "<yellow>傳送緊去傳送點<gold>${warp_name}<yellow>。",
   "fabric-essentials.commands.warp.unknown": "<red>冇叫呢個名嘅傳送點！",
 
-  "fabric-essentials.commands.warps": "<gold>傳送點[<yellow>%fabric-essentials:warp_count%<gold>]:\n${warp_list}",
+  "fabric-essentials.commands.warps": "<gold>傳送點[<yellow>${warp_count}<gold>]:\n${warp_list}",
   "fabric-essentials.commands.warps.empty": "<red>仲未有傳送點！",
   "fabric-essentials.commands.warps.list.separator": "<gray>, </gray>",
   "fabric-essentials.commands.warps.list.element": "<hover:show_text:'<gray>位置：<white>${location_pos_x} ${location_pos_y} ${location_pos_z}\n<gray>世界：<white>${location_dimension}\n<aqua>點擊以傳送！'><run_cmd:'/warp ${warp_name}'><yellow>${warp_name}",

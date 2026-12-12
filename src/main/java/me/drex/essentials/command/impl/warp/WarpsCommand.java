@@ -39,6 +39,7 @@ public class WarpsCommand extends Command {
             });
             ctx.getSource().sendSystemMessage(localized("fabric-essentials.commands.warps", new HashMap<>(){{
                 put("warp_list",warpsList);
+                put("warp_count", Component.literal(String.valueOf(warps.size())));
             }}, ctx.getSource()));
         }
         return warps.size();

@@ -126,7 +126,7 @@
   "fabric-essentials.commands.warp": "<yellow>Teleporting to warp <gold>${warp_name}<yellow>.",
   "fabric-essentials.commands.warp.unknown": "<red>No warp with that name exists!",
 
-  "fabric-essentials.commands.warps": "<gold>Warps [<yellow>%fabric-essentials:warp_count%<gold>]:\n${warp_list}",
+  "fabric-essentials.commands.warps": "<gold>Warps [<yellow>${warp_count}<gold>]:\n${warp_list}",
   "fabric-essentials.commands.warps.empty": "<red>There aren't any warps!",
   "fabric-essentials.commands.warps.list.separator": "<gray>, </gray>",
   "fabric-essentials.commands.warps.list.element": "<hover:show_text:'<gray>Pos: <white>${location_pos_x} ${location_pos_y} ${location_pos_z}\n<gray>World: <white>${location_dimension}\n<aqua>Click to teleport!'><run_cmd:'/warp ${warp_name}'><yellow>${warp_name}",
